@@ -187,3 +187,21 @@ footer{padding-top:55px}
 }
 @media(prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important;scroll-behavior:auto}}
 
+/* Keep the sculpture clear of the headline across different screen ratios. */
+.intelligence{background:linear-gradient(#f5ece3,#f8efe8 68%,#f3ebe2)}
+@media(min-width:781px){
+.intelligence .canvas{left:12%;width:88%;mask-image:linear-gradient(90deg,transparent 0%,black 24%)}
+.intelligence .canvas img{object-fit:contain;object-position:50% 50%;mask-image:linear-gradient(transparent 0%,black 11%,black 88%,transparent 100%)}
+.slide.cinema .canvas:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f7eee5 3%,#f7eee5da 35%,transparent 56%)}
+.slide.memory .canvas:after{background:linear-gradient(90deg,#030716 3%,#030716ca 36%,transparent 58%)}
+}
+@media(min-width:781px) and (max-width:970px){
+.slide{min-height:610px}
+.intelligence .canvas{width:92%;left:8%}
+.intro p{width:37vw}
+h1{font-size:7vw}
+h1:lang(zh-CN){font-size:6vw}
+}
+@media(max-width:780px){
+.intelligence .canvas img{width:150%;left:-50%;object-fit:contain;object-position:right center;mask-image:linear-gradient(transparent,black 14%,black 88%,transparent)}
+}
