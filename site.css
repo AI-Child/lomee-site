@@ -205,3 +205,6 @@ h1:lang(zh-CN){font-size:6vw}
 @media(max-width:780px){
 .intelligence .canvas img{width:150%;left:-50%;object-fit:contain;object-position:right center;mask-image:linear-gradient(transparent,black 14%,black 88%,transparent)}
 }
+.demo{border-top:1px solid var(--line)}
+.only .intro p{max-width:36ch}
+@media(max-width:780px){.only .intro p{max-width:34em}}
