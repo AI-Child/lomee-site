@@ -270,3 +270,89 @@ h1:lang(zh-CN){font-size:6vw}
  .film img{height:76%}
  .film:first-child img{height:92%}
 }
+
+/* Light follows the original drawing. No layer intercepts taps or swipes. */
+.traces{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.traces svg{position:absolute;display:block}
+.traces path{stroke-dashoffset:14}
+.traces circle{opacity:0}
+.feature .traces{z-index:-1}
+.choreography .intro{animation:none}
+@media(prefers-reduced-motion:no-preference){
+  .lit .traces:not(.reset-trace) path{animation:illuminate var(--journey) cubic-bezier(.32,.15,.38,.92) var(--start) both}
+  .lit .traces:not(.reset-trace) .flare-point{animation:glow-on .94s ease-out var(--start) both}
+  .lit .traces:not(.reset-trace) .echo-ring{animation:thought .94s ease-out var(--start) both}
+  @keyframes illuminate{from{stroke-dashoffset:14}to{stroke-dashoffset:-103}}
+  @keyframes glow-on{0%,100%{opacity:0;transform:scale(.25)}28%{opacity:.95;transform:scale(1)}75%{opacity:.25;transform:scale(1.35)}}
+  @keyframes thought{0%{opacity:0;transform:scale(.2)}25%{opacity:.9}100%{opacity:0;transform:scale(1.65)}}
+
+  /* A soft wave of type, with a different focal transition on the memory page. */
+  .choreography{--settle:cubic-bezier(.18,.78,.21,1)}
+  .choreography .cadence{display:inline-block;transform-origin:30% 85%}
+  .choreography .slide h1 .cadence,h2.lit .cadence{animation:unfold .88s var(--settle) calc(65ms + var(--beat)) backwards}
+  .choreography .memory h1 .cadence,.feature.memory h2.lit .cadence,.paper h2.lit .cadence{animation-name:recollect;animation-duration:1.15s}
+  .choreography .slide.cinema h1 .cadence,.feature.cinema h2.lit .cadence{animation-name:cut-in}
+  @keyframes unfold{
+    0%{opacity:0;transform:perspective(550px) translateY(.44em) rotateX(-58deg) rotateZ(3deg);filter:blur(5px)}
+    64%{opacity:1;filter:blur(0)}
+    100%{transform:perspective(550px) translateY(0) rotateX(0) rotateZ(0)}
+  }
+  @keyframes recollect{
+    0%{opacity:0;transform:translate(.18em,.14em);filter:blur(10px)}
+    35%{opacity:.82;text-shadow:0 0 .45em #6faafbaa}
+    76%{opacity:1;filter:blur(0)}
+    100%{transform:none;text-shadow:none}
+  }
+  @keyframes cut-in{0%{clip-path:inset(-20% 110% -24% -10%);transform:translateX(-.12em)}100%{clip-path:inset(-20% -18% -24% -10%)}}
+  .label.lit i{animation:transmit 1.18s ease-out}
+  @keyframes transmit{0%{transform:scale(.1)}30%{transform:scale(1.25);box-shadow:0 0 0 0 #ff7929a6}100%{transform:scale(1);box-shadow:0 0 0 16px #ff792900}}
+  .choreography .intro p,.feature.lit p,.block p.lit,.phase label.lit,footer .wrap.lit,.choreography .bar{animation:surface .8s var(--settle) var(--cue,90ms) backwards}
+  .choreography .intro p,.feature.lit p{--cue:.32s}
+  .choreography .bar{--cue:0s}
+  .choreography .intro .solid,.feature.lit .solid,.block .solid.lit{animation:surface .75s var(--settle) .45s backwards}
+  @keyframes surface{from{opacity:0;translate:0 17px}to{opacity:1;translate:0 0}}
+  .phase :checked~.explanation h3,.choices.lit button{animation:surface .47s var(--settle) backwards}
+  .choices.lit button:nth-child(2){animation-delay:.09s}
+  .choices.lit button:nth-child(3){animation-delay:.18s}
+  .phase :checked+label i{animation:transmit 1s ease-out}
+  .phase label i,.solid svg,.textlink svg,.mail svg,.contact svg,.ctrl button svg{transition:translate .35s var(--settle),scale .35s var(--settle)}
+  .solid:is(:hover,:focus-visible) svg,.ctrl button:last-child:hover svg{translate:4px 0}
+  .ctrl button:first-child:hover svg{translate:-4px 0}
+  .solid[href^="#"]:is(:hover,:focus-visible) svg{translate:0 4px}
+  :is(.textlink,.contact,.mail):is(:hover,:focus-visible) svg{translate:3px -3px}
+  .phase label:hover i{scale:1.26}
+  nav a,.language{position:relative}
+  nav a:after,.language:after{content:"";position:absolute;bottom:-5px;left:0;right:0;height:1px;background:var(--flare);transform:scaleX(0);transform-origin:right;transition:transform .42s var(--settle)}
+  nav a:hover:after,.language:hover:after{transform-origin:left;transform:scaleX(1)}
+  .progress span:before{transition-duration:.72s;transition-timing-function:var(--settle)}
+  .choreography .progress b{display:inline-block}
+
+  /* A film gate opening across each still; no image distortion. */
+  .film.lit img,.key-study.lit .still-pair{animation:film-gate 1s var(--settle) var(--cue,0ms) backwards}
+  .film.lit strong,.film.lit .credit{animation:surface .72s var(--settle) calc(.2s + var(--cue,0ms)) backwards}
+  .film.lit strong{animation-delay:calc(.31s + var(--cue,0ms))}
+  @keyframes film-gate{0%{opacity:.05;clip-path:inset(49.8% 0)}27%{opacity:.96;clip-path:inset(40% 0)}100%{clip-path:inset(-4% 0)}}
+  .film .credit:before{content:"";position:absolute;bottom:-6px;height:1px;background:linear-gradient(90deg,#ff8949,#ff894900);width:100%;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--settle)}
+  .film .credit{position:relative}
+  .film:is(:focus-visible,:hover) .credit:before{transform:scaleX(1)}
+  @media(max-width:780px){
+    .film.lit img,.film.lit strong,.film.lit .credit{--cue:0ms}
+    .choreography .cadence{animation-duration:.7s}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+ .traces{display:none}
+ *:before,*:after{transition:none!important;animation:none!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lit .traces:not(.reset-trace) .echo-outer{animation:thought .81s ease-out calc(var(--start) + .14s) both}
+ .lit .traces:not(.reset-trace) .dust{animation:synapse .8s ease-out calc(var(--start) + var(--lag)) both}
+ @keyframes synapse{
+  0%{opacity:0;transform:translateX(1px)}
+  28%{opacity:1}
+  100%{opacity:0;transform:translateX(var(--reach))}
+ }
+}
+/* Retain a small optical gap beside the slanted serif when words lift separately. */
+:lang(en):is(h1,h2) em{word-spacing:.075em}
+:lang(en):is(h1,h2) .cadence+em{margin-inline-start:.055em}
