@@ -15,9 +15,8 @@ header{position:absolute;top:0;width:100%;z-index:5}
 .bar,.utils,nav,.ctrl,.progress,.controls,.foot,.bottom,.head,.trail,.choices{display:flex;align-items:center}
 .bar,.controls,.foot,.bottom,.head{justify-content:space-between}
 .bar{height:clamp(82px,7vw,116px);position:relative}
-.logo{display:block;width:clamp(112px,9.3vw,155px);aspect-ratio:3.28;position:relative;overflow:hidden;mix-blend-mode:multiply}
-.logo img{position:absolute;width:134.5%;height:auto;left:-17.25%;top:-58%}
-.home{mix-blend-mode:multiply}
+.logo{display:block;width:clamp(112px,9.3vw,155px);aspect-ratio:3.28;position:relative;overflow:hidden}
+.logo img{position:absolute;width:133%;height:auto;left:-16.5%;top:-56%}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(22px,3vw,52px);white-space:nowrap}
 nav,.utils{font-size:clamp(14px,1.06vw,17px);font-weight:550}
 .utils{gap:1.9vw}
@@ -30,8 +29,7 @@ nav a:hover,.language:hover,.textlink:hover,nav [aria-current],.mail:hover{color
 .solid{gap:25px;background:var(--ink);color:white;font-size:clamp(15px,1.12vw,18px);padding:1.05em 1.65em;margin-top:clamp(24px,2.55vw,44px)}
 .solid:hover,.contact:hover{color:white;background:#174aa5;transform:translateY(-2px)}
 .dark header,.dark .controls,.memory{color:#fff}
-.dark .home{mix-blend-mode:normal}
-.dark .logo,footer .logo{mix-blend-mode:screen;filter:invert(1) grayscale(1) brightness(1.4)}
+.dark .logo img,footer .logo img{filter:brightness(0) invert(1)}
 .dark .contact{border-color:#ffffff70;background:#07122955}
 .dark .contact:hover{background:#213962}
 .hero{position:relative;--step:0;isolation:isolate}
