@@ -28,3 +28,15 @@ all(".choices button").forEach((b,i)=>b.onclick=()=>{
  all(".choices button").forEach((c,j)=>c.setAttribute("aria-pressed",String(i===j)));
  all(".result>div").forEach((c,j)=>c.hidden=i!==j);
 });
+
+const flow = document.querySelector(".flow");
+if (flow && 'IntersectionObserver' in window) {
+  flow.classList.add('waiting');
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      flow.classList.remove('waiting');
+      observer.disconnect();
+    }
+  }, { threshold: .18 });
+  observer.observe(flow);
+}
